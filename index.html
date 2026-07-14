@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หอมชาไข่มุก - ไข่มุกแท้ 100% นมและชาแท้สกัดเข้มข้น</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ffffff;
+            --primary-soft: #f8fafc;
+            --accent-light: #d1fae5;
+            --accent: #10b981;
+            --accent-dark: #047857;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 32px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--primary-soft);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        #hero {
+            padding: 8rem 2rem 5rem 2rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+            position: relative;
+        }
+
+        .hero-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            width: fit-content;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.875rem 2rem;
+            background-color: var(--accent);
+            color: white;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-img-banner {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* About Section */
+        #about {
+            padding: 6rem 2rem;
+            background-color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 2.5rem 2rem;
+            background: var(--primary-soft);
+            border-radius: var(--radius-md);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-light);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto;
+        }
+
+        /* Product Section */
+        #products {
+            padding: 6rem 2rem;
+            background-color: var(--primary-soft);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .product-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #f1f5f9;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .order-btn {
+            padding: 0.5rem 1rem;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 6rem 2rem;
+            background-color: white;
+        }
+
+        .contact-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            background: var(--primary-soft);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .contact-details h4 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .contact-details a, .contact-details p {
+            font-size: 1.125rem;
+            color: var(--text-main);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent-dark);
+        }
+
+        .map-box {
+            width: 100%;
+            height: 380px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 4rem 2rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0 auto;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            .hero-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-image-wrapper {
+                order: -1;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 74px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 74px);
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="glass-nav">
+        <div class="nav-container">
+            <a href="#hero" class="logo-brand">
+                <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=150" alt="หอมชาไข่มุก" class="logo-img">
+                หอมชาไข่มุก
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link active">หน้าแรก</a></li>
+                <li><a href="#products" class="nav-link">สินค้า</a></li>
+                <li><a href="#about" class="nav-link">เกี่ยวกับเรา</a></li>
+                <li><a href="#contact" class="nav-link">ติดต่อ</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fa-solid fa-star"></i> ไข่มุกแท้ 100% สดใหม่ทุกวัน
+                </div>
+                <h1 class="hero-title">ไข่มุกแท้ 100% <span>นมวัวแท้</span> ชาแท้สกัดเข้มข้น</h1>
+                <p class="hero-desc">น้ำอร่อย ไม่กินที่นี้จะกินที่ไหน ร้านชาเราไม่ซ้ำใคร✨ คัดสรรวัตถุดิบคุณภาพพรีเมียมเพื่อความสดชื่นในทุกแก้ว</p>
+                <a href="#products" class="btn">
+                    ดูสินค้า <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1558857563-b371038873b1?w=800" alt="หอมชาไข่มุก Banner" class="hero-img-banner">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <span class="badge" style="margin: 0 auto;">เกี่ยวกับเรา</span>
+            <h2 class="section-title">เอกลักษณ์ความอร่อยที่ไม่เหมือนใคร</h2>
+            <p style="color: var(--text-muted);">เราใส่ใจในทุกขั้นตอนการผลิต ตั้งแต่การเลือกใบชาแท้คัดพิเศษ นมวัวแท้เข้มข้น และไข่มุกทำสดใหม่เหนียวนุ่มหนึบหนับ</p>
+        </div>
+        <div class="about-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <h3 style="font-weight: 600;">ชาแท้ 100%</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">สกัดสดจากใบชาคัดสรรพิเศษ หอมกรุ่นกลิ่นชาแท้ เต็มรสชาติแบบดั้งเดิม</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-cow"></i></div>
+                <h3 style="font-weight: 600;">นมวัวแท้พรีเมียม</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">ใช้นมวัวแท้คุณภาพดี ให้ความมันละมุนกลมกล่อม ไม่ใช้ครีมเทียม</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-circle-dot"></i></div>
+                <h3 style="font-weight: 600;">ไข่มุกแท้เคี้ยวหนึบ</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">เคี่ยวสดใหม่ เคี้ยวหนึบหนับกำลังดี อร่อยเพลินทุกคำที่ได้ลอง</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-header">
+            <span class="badge" style="margin: 0 auto;">เมนูแนะนำ</span>
+            <h2 class="section-title">รายการเครื่องดื่มทั้งหมด</h2>
+        </div>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="filter-btn" data-filter="ชานม">ชานม</button>
+            <button class="filter-btn" data-filter="กาแฟ">กาแฟ</button>
+            <button class="filter-btn" data-filter="โซดา">โซดา</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <span class="badge" style="margin: 0 auto;">ช่องทางติดต่อ</span>
+            <h2 class="section-title">แวะมาทักทายหรือสั่งซื้อกับเราได้ที่นี่</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info-list">
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-brands fa-facebook"></i></div>
+                    <div class="contact-details">
+                        <h4>Facebook</h4>
+                        <a href="https://facebook.com" target="_blank">phatthalakan Hom</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-brands fa-line"></i></div>
+                    <div class="contact-details">
+                        <h4>LINE Official</h4>
+                        <a href="https://line.me" target="_blank">homphatthalakan</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="contact-details">
+                        <h4>เบอร์โทรศัพท์</h4>
+                        <a href="tel:09867671293">098-676-7129</a>
+                    </div>
+                </div>
+            </div>
+            <div class="map-box">
+                <p><i class="fa-solid fa-map-location-dot" style="font-size: 2rem; margin-bottom: 0.5rem; display:block;"></i>พิกัดร้าน หอมชาไข่มุก</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=150" alt="หอมชาไข่มุก" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+                หอมชาไข่มุก
+            </div>
+            <div class="footer-socials">
+                <a href="https://facebook.com" class="social-icon" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://line.me" class="social-icon" target="_blank"><i class="fa-brands fa-line"></i></a>
+                <a href="tel:09867671293" class="social-icon"><i class="fa-solid fa-phone"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 หอมชาไข่มุก. สงวนลิขสิทธิ์ทุกประการ.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data Array (10 items)
+        const products = [
+            { id: 1, name: "ชาเขียว", price: 29, category: "ชานม", image: "https://down-th.img.susercontent.com/file/3c5bde6c5bc1e12bef99109ab6a23a3c" },
+            { id: 2, name: "ชาไทย", price: 29, category: "ชานม", image: "https://image.makewebeasy.net/makeweb/m_1920x0/aSAKumEHs/Tea/IG_HK_0025__4_.jpg" },
+            { id: 3, name: "คาปูชิโน่", price: 55, category: "กาแฟ", image: "https://www.nestleprofessional.co.th/sites/default/files/styles/np_recipe_detail/public/2023-04/BANNER_%E0%B8%84%E0%B8%B2%E0%B8%9B%E0%B8%B9%E0%B8%8A%E0%B8%B4%E0%B9%82%E0%B8%99%E0%B9%88%20%E0%B9%80%E0%B8%A2%E0%B9%87%E0%B8%99%20540x400%20px.jpg?itok=_jPfaN4n" },
+            { id: 4, name: "อเมริกาโน่", price: 55, category: "กาแฟ", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZSpg5c9dCYjbn9qSFTxAy2UV97brojHHWGQoR1O0cjY6xsyvChvVlPVA&s=10" },
+            { id: 5, name: "นมสดอาโวคาโด้", price: 65, category: "ชานม", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz6arF35bkxgdz49LiK9acYKsqj0qesHs0--Awb4KolJUaSfhDk4Ntswc&s=10" },
+            { id: 6, name: "นมหมีน้ำผึ้ง", price: 35, category: "ชานม", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThx8U3efkWl4aqXX1TkN5CixfgHP8GVgtUag6OSmShzFUOfkTk8YPgolU&s=10" },
+            { id: 7, name: "บลูฮาวายโซดา", price: 29, category: "โซดา", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMp-Z3F8u5ZcoBHoHT1WzeYwe5vQTp5Oh6QTl35mxb1A&s=10" },
+            { id: 8, name: "แดงมะนาวโซดา", price: 29, category: "โซดา", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ_YO8X8xovXGR9wMTkcy0WycNia5DIVAa2v3_dTHZqA&s=10" },
+            { id: 9, name: "โยเกิร์ตปีโป้", price: 39, category: "ชานม", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ25wWp6MTarnuw8JNO0sPpRBtkBDW915oYAlNFup94qJJ5pcTZBV_zvhpU&s=10" },
+            { id: 10, name: "นมหมีคาราเมล", price: 39, category: "ชานม", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg6cXv2v3_tV3DmgCde0GdF2n9YjCKdOMZJUaE_jGg8voIdAbE2jqJ2KU&s=10" }
+        ];
+
+        // Render Products function
+        function renderProducts(filter = 'all') {
+            const productListEl = document.getElementById('product-list');
+            productListEl.innerHTML = '';
+
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img-wrap">
+                        <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=400'">
+                        <span class="product-badge">${product.category}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-footer">
+                            <span class="product-price">${product.price} ฿</span>
+                            <a href="#contact" class="order-btn">สั่งซื้อ</a>
+                        </div>
+                    </div>
+                `;
+                productListEl.appendChild(card);
+            });
+        }
+
+        // Initialize Render
+        renderProducts();
+
+        // Filter Event Listeners
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const category = btn.getAttribute('data-filter');
+                renderProducts(category);
+            });
+        });
+
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+
